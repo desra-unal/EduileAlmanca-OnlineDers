@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EdüileAlmanca - Esra DOĞAN ÜNAL</title>
+    <style>
+        /* GENEL VE RESET STİLLERİ */
+        body {
+            font-family: 'Arial', sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f9; 
+            color: #333;
+        }
+        .container {
+            max-width: 900px;
+            margin: 20px auto;
+            background: #fff;
+            padding: 0; 
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+            border-radius: 12px;
+        }
+        
+        /* BAŞLIK STİLLERİ */
+        .header {
+            background-color: #FF8C00; /* Koyu Turuncu */
+            color: white;
+            padding: 25px 0;
+            text-align: center;
+            border-radius: 12px 12px 0 0;
+            margin-bottom: 20px;
+        }
+        .header h1 {
+            margin: 0;
+            font-size: 2.2em;
+        }
+        .header p {
+            margin: 5px 0 0 0;
+            font-size: 1.2em;
+        }
+
+        /* YATAY TABS (PC/GENİŞ EKRAN) */
+        .tab-container {
+            display: flex;
+            min-height: 500px; 
+        }
+        .tab-menu {
+            flex: 0 0 250px;
+            background-color: #f8f8f8;
+            padding: 10px;
+            border-right: 1px solid #ddd;
+            border-radius: 0 0 0 12px;
+        }
+        
+        /* *** MOBİL UYUM İÇİN CSS (MEDIA QUERY) *** */
+        @media (max-width: 900px) {
+            .container {
+                margin: 0;
+                border-radius: 0;
+                box-shadow: none;
+            }
+            .tab-container {
+                flex-direction: column; /* Dikey yığılma */
+                min-height: auto;
+            }
+            .tab-menu {
+                flex: auto;
+                border-right: none;
+                padding: 10px;
+                background-color: #fff;
+                border-bottom: 5px solid #FF8C00;
+                display: flex; /* Butonları yatay hizalamak için */
+                flex-wrap: wrap; 
+                gap: 5px;
+            }
+            .tab-button {
+                flex: 1 1 auto; /* Her butona eşit genişlik verir */
+                margin: 0;
+                padding: 10px 8px;
+                font-size: 0.8em;
+                text-align: center;
+                white-space: nowrap; /* Metnin tek satırda kalmasını sağlar */
+            }
+            .tab-content {
+                padding: 10px 15px;
+            }
+        }
+        
+        /* BUTON STİLLERİ */
+        .tab-button {
+            display: block;
+            width: 100%;
+            padding: 12px 15px;
+            margin-bottom: 5px;
+            background-color: #ffffff;
+            border: 1px solid #eee;
+            text-align: left;
+            cursor: pointer;
+            font-size: 0.95em;
+            color: #333;
+            border-radius: 6px;
+            transition: all 0.2s;
+        }
+        .tab-button.active, .tab-button:hover {
+            background-color: #FF8C00;
+            color: white;
+            border-color: #FF8C00;
+        }
+
+        /* İÇERİK MODÜLLERİ (Fiyatlar, Deneme vb.) */
+        .content-section {
+            display: none;
+            padding: 10px 0;
+        }
+        .content-section.active {
+            display: block;
+        }
+        h2 {
+            color: #000000;
+            border-bottom: 2px solid #FF8C00;
+            padding-bottom: 5px;
+            font-size: 1.6em;
+        }
+        .price-box {
+            background-color: #FFF3E0;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+            border: 1px dashed #FF8C00;
+            text-align: center;
+        }
+        .price-original {
+            text-decoration: line-through;
+            font-size: 1.1em;
+            color: #E74C3C;
+            font-weight: bold;
+        }
+        .price-discount {
+            font-size: 1.8em;
+            font-weight: bold;
+            color: #27AE60;
+            margin-top: 5px;
+        }
+        .cta-button {
+            display: block;
+            background-color: #000000;
+            color: white;
+            padding: 15px 25px;
+            text-decoration: none;
+            border-radius: 8px;
+            font-size: 1.2em;
+            font-weight: bold;
+            text-align: center;
+            margin-top: 20px;
+            transition: background-color 0.3s;
+        }
+        .deneme-modul {
+            background-color: #e6f7ff;
+            padding: 15px;
+            border-radius: 8px;
+            border: 2px solid #007bff;
+            margin-top: 20px;
+            text-align: center;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 8px;
+            text-align: center;
+            font-size: 0.9em;
+        }
+        th {
+            background-color: #f0f0f0;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <div class="header">
+        <h1>EdüileAlmanca <span style="font-size: 1.5em;">🇩🇪</span></h1>
+        <p>Eğitmen: **Esra DOĞAN ÜNAL**</p>
+    </div>
+
+    <div class="tab-container">
+
+        <div class="tab-menu">
+            <button class="tab-button active" onclick="openTab(event, 'TemelA1')">Temel A1</button>
+            <button class="tab-button" onclick="openTab(event, 'TemelA2')">Temel A2</button>
+            <button class="tab-button" onclick="openTab(event, 'BirebirKonusmaA1')">Birebir Konuşma A1</button>
+            <button class="tab-button" onclick="openTab(event, 'BirebirKonusmaA2')">Birebir Konuşma A2</button>
+            <button class="tab-button" onclick="openTab(event, 'BirebirKonusmaB1')">Birebir Konuşma B1</button>
+            <button class="tab-button" onclick="openTab(event, 'GrupKonusmaA1')">Grup Konuşma A1</button>
+            <button class="tab-button" onclick="openTab(event, 'GrupKonusmaA2')">Grup Konuşma A2</button>
+            <button class="tab-button" onclick="openTab(event, 'GrupKonusmaB1')">Grup Konuşma B1</button>
+        </div>
+
+        <div class="tab-content">
+
+            <div id="TemelA1" class="content-section active">
+                <h2>✨ TEMEL ALMANCA (Birebir) - A1 Seviye</h2>
+                <p>Almancayı sıfırdan, sağlam temellerle ve size özel bir hızda öğrenmek isteyenler için düzenlenmiş **birebir** derslerdir.</p>
+                
+                <p style="font-weight: bold;">➡️ Ders Formatı:</p>
+                <ul>
+                    <li>**Süre:** Her ders **40 dakikadır**.</li>
+                    <li>**Platform:** Tamamen **Online ve İnteraktif**</li>
+                    <li>**Odak:** A1 seviyesinde eksiksiz gramer ve temel kelime dağarcığı.</li>
+                </ul>
+
+                <div class="deneme-modul">
+                    <p style="font-weight: bold; color: #007bff; margin-bottom: 5px;">⭐ A1 Birebir DENEME DERSİ</p>
+                    <p>40 Dakika Deneme Dersi Ücreti: **700 TL**</p>
+                    <p style="font-size: 0.9em; margin-top: 5px;">*Ödeme sonrası deneme dersiniz hemen planlanır. (Sadece bir defa alınabilir.)</p>
+                </div>
+
+                <div class="price-box">
+                    <h3 style="color: #000; margin-top: 0;">💰 Birebir Temel Ders Paketleri</h3>
+                    <p style="font-weight: bold; font-size: 1.1em; margin-bottom: 5px;">Tek Ders Ücreti (40 dk): **1000 TL**</p>
+                    <table style="width:100%;">
+                        <tr>
+                            <th>Paket Adı</th>
+                            <th>Ders Sayısı (40'ar Dk)</th>
+                            <th>Paket Fiyatı</th>
+                        </tr>
+                        <tr>
+                            <td>4 Derslik</td>
+                            <td>4 Ders</td>
+                            <td><span class="price-discount" style="font-size: 1.3em;">4.000 TL</span></td>
+                        </tr>
+                        <tr>
+                            <td>8 Derslik</td>
+                            <td>8 Ders</td>
+                            <td><span class="price-discount" style="font-size: 1.3em;">8.000 TL</span></td>
+                        </tr>
+                        <tr>
+                            <td>12 Derslik</td>
+                            <td>12 Ders</td>
+                            <td><span class="price-discount" style="font-size: 1.3em;">12.000 TL</span></td>
+                        </tr>
+                    </table>
+                </div>
+
+                <a href="https://wa.me/90532xxxxxxx?text=Merhaba%2C%20A1%20Temel%20Birebir%20dersi%20hakkında%20bilgi%20almak%20istiyorum." 
+                    class="cta-button">Kayıt Ol / Bilgi Al</a>
+            </div>
+
+            <div id="TemelA2" class="content-section">
+                <h2>✨ TEMEL ALMANCA (Birebir) - A2 Seviye</h2>
+                <p>A1 temelini tamamlamış ve A2 seviyesi gramer ve kelime dağarcığını birebir, yoğun bir programla öğrenmek isteyenler için idealdir.</p>
+                
+                <p style="font-weight: bold;">➡️ Ders Formatı:</p>
+                <ul>
+                    <li>**Süre:** Her ders **40 dakikadır**.</li>
+                    <li>**Platform:** Tamamen **Online ve İnteraktif**</li>
+                </ul>
+                
+                <div class="deneme-modul">
+                    <p style="font-weight: bold; color: #007bff; margin-bottom: 5px;">⭐ A2 Birebir DENEME DERSİ</p>
+                    <p>40 Dakika Deneme Dersi Ücreti: **700 TL**</p>
+                </div>
+
+                <div class="price-box">
+                    <h3 style="color: #000; margin-top: 0;">💰 Birebir Temel Ders Paketleri</h3>
+                    <p style="font-weight: bold; font-size: 1.1em; margin-bottom: 5px;">Tek Ders Ücreti (40 dk): **1000 TL**</p>
+                    <table style="width:100%;">
+                        <tr>
+                            <th>Paket Adı</th>
+                            <th>Ders Sayısı (40'ar Dk)</th>
+                            <th>Paket Fiyatı</th>
+                        </tr>
+                        <tr>
+                            <td>4 Derslik</td>
+                            <td>4 Ders</td>
+                            <td><span class="price-discount" style="font-size: 1.3em;">4.000 TL</span></td>
+                        </tr>
+                        <tr>
+                            <td>8 Derslik</td>
+                            <td>8 Ders</td>
+                            <td><span class="price-discount" style="font-size: 1.3em;">8.000 TL</span></td>
+                        </tr>
+                        <tr>
+                            <td>12 Derslik</td>
+                            <td>12 Ders</td>
+                            <td><span class="price-discount" style="font-size: 1.3em;">12.000 TL</span></td>
+                        </tr>
+                    </table>
+                </div>
+
+                <a href="https://wa.me/90532xxxxxxx?text=Merhaba%2C%20A2%20Temel%20Birebir%20dersi%20hakkında%20bilgi%20almak%20istiyorum." 
+                    class="cta-button">Kayıt Ol / Bilgi Al</a>
+            </div>
+
+            <div id="BirebirKonusmaA1" class="content-section">
+                <h2>🗣️ BİREBİR KONUŞMA DERSLERİ - A1 Seviye</h2>
+                <p>Temel seviyede konuşma pratiğini birebir ortamda, eğitmenin tüm dikkati üzerinizdeyken yapmak isteyenler için mükemmeldir. %100 konuşma odaklıdır.</p>
+                
+                <p style="font-weight: bold;">➡️ Ders Formatı:</p>
+                <ul>
+                    <li>**Süre:** Her ders **40 dakikadır**.</li>
+                    <li>**Odak:** Telaffuz, basit cümle kurma ve akıcılık.</li>
+                </ul>
+                
+                <div class="deneme-modul">
+                    <p style="font-weight: bold; color: #007bff; margin-bottom: 5px;">⭐ A1 Konuşma DENEME DERSİ</p>
+                    <p>40 Dakika Deneme Dersi Ücreti: **700 TL**</p>
+                </div>
+
+                <div class="price-box">
+                    <h3 style="color: #000; margin-top: 0;">💰 Birebir Konuşma Ders Paketleri</h3>
+                    <p style="font-weight: bold; font-size: 1.1em; margin-bottom: 5px;">Tek Ders Ücreti (40 dk): **1000 TL**</p>
+                    <table style="width:100%;">
+                        <tr>
+                            <th>Paket Adı</th>
+                            <th>Ders Sayısı (40'ar Dk)</th>
+                            <th>Paket Fiyatı</th>
+                        </tr>
+                        <tr>
+                            <td>4 Derslik</td>
+                            <td>4 Ders</td>
+                            <td><span class="price-discount" style="font-size: 1.3em;">4.000 TL</span></td>
+                        </tr>
+                        <tr>
+                            <td>8 Derslik</td>
+                            <td>8 Ders</td>
+                            <td><span class="price-discount" style="font-size: 1.3em;">8.000 TL</span></td>
+                        </tr>
+                        <tr>
+                            <td>12 Derslik</td>
+                            <td>12 Ders</td>
+                            <td><span class="price-discount" style="font-size: 1.3em;">12.000 TL</span></td>
+                        </tr>
+                    </table>
+                </div>
+
+                <a href="https://wa.me/90532xxxxxxx?text=Merhaba%2C%20A1%20Birebir%20Konuşma%20dersi%20hakkında%20bilgi%20almak%20istiyorum." 
+                    class="cta-button">Kayıt Ol / Bilgi Al</a>
+            </div>
+            
+            <div id="BirebirKonusmaA2" class="content-section">
+                <h2>🗣️ BİREBİR KONUŞMA DERSLERİ - A2 Seviye</h2>
+                <p>A2 konuları üzerinden daha karmaşık yapılar kullanarak akıcılığı artırma hedefli birebir derslerdir.</p>
+                
+                <p style="font-weight: bold;">➡️ Ders Formatı:</p>
+                <ul>
+                    <li>**Süre:** Her ders **40 dakikadır**.</li>
+                    <li>**Odak:** Geçmiş zaman (Perfekt) ve modal fiillerle spontane konuşma.</li>
+                </ul>
+                
+                <div class="deneme-modul">
+                    <p style="font-weight: bold; color: #007bff; margin-bottom: 5px;">⭐ A2 Konuşma DENEME DERSİ</p>
+                    <p>40 Dakika Deneme Dersi Ücreti: **700 TL**</p>
+                </div>
+
+                <div class="price-box">
+                    <h3 style="color: #000; margin-top: 0;">💰 Birebir Konuşma Ders Paketleri</h3>
+                    <p style="font-weight: bold; font-size: 1.1em; margin-bottom: 5px;">Tek Ders Ücreti (40 dk): **1000 TL**</p>
+                    <table style="width:100%;">
+                        <tr>
+                            <th>Paket Adı</th>
+                            <th>Ders Sayısı (40'ar Dk)</th>
+                            <th>Paket Fiyatı</th>
+                        </tr>
+                        <tr>
+                            <td>4 Derslik</td>
+                            <td>4 Ders</td>
+                            <td><span class="price-discount" style="font-size: 1.3em;">4.000 TL</span></td>
+                        </tr>
+                        <tr>
+                            <td>8 Derslik</td>
+                            <td>8 Ders</td>
+                            <td><span class="price-discount" style="font-size: 1.3em;">8.000 TL</span></td>
+                        </tr>
+                        <tr>
+                            <td>12 Derslik</td>
+                            <td>12 Ders</td>
+                            <td><span class="price-discount" style="font-size: 1.3em;">12.000 TL</span></td>
+                        </tr>
+                    </table>
+                </div>
+
+                <a href="https://wa.me/90532xxxxxxx?text=Merhaba%2C%20A2%20Birebir%20Konuşma%20dersi%20hakkında%20bilgi%20almak%20istiyorum." 
+                    class="cta-button">Kayıt Ol / Bilgi Al</a>
+            </div>
+
+            <div id="BirebirKonusmaB1" class="content-section">
+                <h2>🗣️ BİREBİR KONUŞMA DERSLERİ - B1 Seviye</h2>
+                <p>Orta seviye B1 metinleri ve karmaşık tartışma konuları üzerinden profesyonel akıcılık kazanma hedefli birebir derslerdir.</p>
+                
+                <p style="font-weight: bold;">➡️ Ders Formatı:</p>
+                <ul>
+                    <li>**Süre:** Her ders **40 dakikadır**.</li>
+                    <li>**Odak:** Fikir savunma, detaylı görüş bildirme ve soyut konuları tartışma.</li>
+                </ul>
+                
+                <div class="deneme-modul">
+                    <p style="font-weight: bold; color: #007bff; margin-bottom: 5px;">⭐ B1 Konuşma DENEME DERSİ</p>
+                    <p>40 Dakika Deneme Dersi Ücreti: **700 TL**</p>
+                </div>
+
+                <div class="price-box">
+                    <h3 style="color: #000; margin-top: 0;">💰 Birebir Konuşma Ders Paketleri</h3>
+                    <p style="font-weight: bold; font-size: 1.1em; margin-bottom: 5px;">Tek Ders Ücreti (40 dk): **1000 TL**</p>
+                    <table style="width:100%;">
+                        <tr>
+                            <th>Paket Adı</th>
+                            <th>Ders Sayısı (40'ar Dk)</th>
+                            <th>Paket Fiyatı</th>
+                        </tr>
+                        <tr>
+                            <td>4 Derslik</td>
+                            <td>4 Ders</td>
+                            <td><span class="price-discount" style="font-size: 1.3em;">4.000 TL</span></td>
+                        </tr>
+                        <tr>
+                            <td>8 Derslik</td>
+                            <td>8 Ders</td>
+                            <td><span class="price-discount" style="font-size: 1.3em;">8.000 TL</span></td>
+                        </tr>
+                        <tr>
+                            <td>12 Derslik</td>
+                            <td>12 Ders</td>
+                            <td><span class="price-discount" style="font-size: 1.3em;">12.000 TL</span></td>
+                        </tr>
+                    </table>
+                </div>
+
+                <a href="https://wa.me/90532xxxxxxx?text=Merhaba%2C%20B1%20Birebir%20Konuşma%20dersi%20hakkında%20bilgi%20almak%20istiyorum." 
+                    class="cta-button">Kayıt Ol / Bilgi Al</a>
+            </div>
+
+            <div id="GrupKonusmaA1" class="content-section">
+                <h2>🗣️ GRUPLA KONUŞMA DERSLERİ - A1 Seviye</h2>
+                <p>Temel seviyede, küçük gruplarla (Maks. 4 Kişi) **50 dakikalık** yoğun konuşma pratiği yapma imkanı.</p>
+                
+                <p style="font-weight: bold;">➡️ Ders Detayları:</p>
+                <ul>
+                    <li>**Süre:** Her ders **50 dakikadır**.</li>
+                    <li>**Program:** Her Salı, 20:00 - 20:50 (TSİ)</li>
+                </ul>
+
+                <div class="deneme-modul">
+                    <p style="font-weight: bold; color: #007bff; margin-bottom: 5px;">⭐ A1 Grup DENEME DERSİ</p>
+                    <p>40 Dakika Deneme Dersi Ücreti: **700 TL**</p>
+                </div>
+                
+                <div class="price-box" style="border: 2px solid #27AE60;">
+                    <p style="font-weight: bold; font-size: 1.1em; margin-bottom: 5px;">Tek Ders Ücreti (50 dk): <span class="price-original">900 TL</span> → **700 TL** (İndirimli)</p>
+                    <p style="font-weight: bold; color: #27AE60; font-size: 1.2em;">4 Haftalık (4 Derslik) Paket Ücreti:</p>
+                    <span class="price-original">3.600 TL</span>
+                    <p class="price-discount" style="color: #000000;">GRUP İNDİRİMİ: 2.800 TL</p>
+                </div>
+
+                <a href="https://wa.me/90532xxxxxxx?text=Merhaba%2C%20A1%20Grup%20Konuşma%20dersi%20hakkında%20bilgi%20almak%20istiyorum." 
+                    class="cta-button">Kayıt Ol / Bilgi Al</a>
+            </div>
+
+            <div id="GrupKonusmaA2" class="content-section">
+                <h2>🗣️ GRUPLA KONUŞMA DERSLERİ - A2 Seviye</h2>
+                <p>Küçük gruplarla (Maks. 4 Kişi) **50 dakikalık** A2 seviye konuları üzerinden yoğun konuşma pratiği imkanı.</p>
+                
+                <p style="font-weight: bold;">➡️ Ders Detayları:</p>
+                <ul>
+                    <li>**Süre:** Her ders **50 dakikadır**.</li>
+                    <li>**Program:** Her Çarşamba, 20:00 - 20:50 (TSİ)</li>
+                </ul>
+
+                <div class="deneme-modul">
+                    <p style="font-weight: bold; color: #007bff; margin-bottom: 5px;">⭐ A2 Grup DENEME DERSİ</p>
+                    <p>40 Dakika Deneme Dersi Ücreti: **700 TL**</p>
+                </div>
+                
+                <div class="price-box" style="border: 2px solid #27AE60;">
+                    <p style="font-weight: bold; font-size: 1.1em; margin-bottom: 5px;">Tek Ders Ücreti (50 dk): <span class="price-original">900 TL</span> → **700 TL** (İndirimli)</p>
+                    <p style="font-weight: bold; color: #27AE60; font-size: 1.2em;">4 Haftalık (4 Derslik) Paket Ücreti:</p>
+                    <span class="price-original">3.600 TL</span>
+                    <p class="price-discount" style="color: #000000;">GRUP İNDİRİMİ: 2.800 TL</p>
+                </div>
+
+                <a href="https://wa.me/90532xxxxxxx?text=Merhaba%2C%20A2%20Grup%20Konuşma%20dersi%20hakkında%20bilgi%20almak%20istiyorum." 
+                    class="cta-button">Kayıt Ol / Bilgi Al</a>
+            </div>
+
+            <div id="GrupKonusmaB1" class="content-section">
+                <h2>🗣️ GRUPLA KONUŞMA DERSLERİ - B1 Seviye</h2>
+                <p>Küçük gruplarla (Maks. 4 Kişi) **50 dakikalık** B1 seviye konuları üzerinden yoğun tartışma ve akıcılık pratiği imkanı.</p>
+                
+                <p style="font-weight: bold;">➡️ Ders Detayları:</p>
+                <ul>
+                    <li>**Süre:** Her ders **50 dakikadır**.</li>
+                    <li>**Program:** Her Perşembe, 20:00 - 20:50 (TSİ)</li>
+                </ul>
+
+                <div class="deneme-modul">
+                    <p style="font-weight: bold; color: #007bff; margin-bottom: 5px;">⭐ B1 Grup DENEME DERSİ</p>
+                    <p>40 Dakika Deneme Dersi Ücreti: **700 TL**</p>
+                </div>
+                
+                <div class="price-box" style="border: 2px solid #27AE60;">
+                    <p style="font-weight: bold; font-size: 1.1em; margin-bottom: 5px;">Tek Ders Ücreti (50 dk): <span class="price-original">900 TL</span> → **700 TL** (İndirimli)</p>
+                    <p style="font-weight: bold; color: #27AE60; font-size: 1.2em;">4 Haftalık (4 Derslik) Paket Ücreti:</p>
+                    <span class="price-original">3.600 TL</span>
+                    <p class="price-discount" style="color: #000000;">GRUP İNDİRİMİ: 2.800 TL</p>
+                </div>
+
+                <a href="https://wa.me/90532xxxxxxx?text=Merhaba%2C%20B1%20Grup%20Konuşma%20dersi%20hakkında%20bilgi%20almak%20istiyorum." 
+                    class="cta-button">Kayıt Ol / Bilgi Al</a>
+            </div>
+
+        </div> </div> <div style="text-align: center; margin-top: 30px; padding: 15px; border-top: 1px solid #ddd; background-color: #f4f4f9; border-radius: 0 0 12px 12px;">
+        <p style="font-size: 0.9em;">Sorularınız mı var? En hızlı şekilde bize ulaşın:</p>
+        
+        <div style="display: flex; justify-content: center; gap: 15px;">
+            <a href="https://wa.me/90532xxxxxxx?text=Merhaba%2C%20EdüileAlmanca%20bilgi%20sayfasından%20geliyorum%2C%20detaylı%20bilgi%20almak%20istiyorum." 
+               style="background-color: #25D366; color: white; padding: 8px 15px; border-radius: 5px; font-weight: bold; text-decoration: none;">
+               📞 WhatsApp (Hızlı İletişim)
+            </a>
+
+            <a href="https://www.instagram.com/esrdgnn" target="_blank" 
+               style="background-color: #E1306C; color: white; padding: 8px 15px; border-radius: 5px; font-weight: bold; text-decoration: none;">
+               📸 Instagram (@esrdgnn)
+            </a>
+        </div>
+    </div>
+
+</div>
+
+<script>
+    function openTab(evt, tabName) {
+        var i, tabcontent, tablinks;
+
+        // Tüm içerikleri gizle
+        tabcontent = document.getElementsByClassName("content-section");
+        for (i = 0; i < tabcontent.length; i++) {
+            tabcontent[i].style.display = "none";
+        }
+
+        // Tüm butonlardan 'active' sınıfını kaldır
+        tablinks = document.getElementsByClassName("tab-button");
+        for (i = 0; i < tablinks.length; i++) {
+            tablinks[i].className = tablinks[i].className.replace(" active", "");
+        }
+
+        // Seçilen içeriği göster ve butonu aktif yap
+        document.getElementById(tabName).style.display = "block";
+        evt.currentTarget.className += " active";
+    }
+
+    // Sayfa yüklendiğinde varsayılan olarak ilk sekmeyi göster
+    document.addEventListener("DOMContentLoaded", function() {
+        document.querySelector(".tab-button").click();
+    });
+</script>
+
+</body>
+</html>
